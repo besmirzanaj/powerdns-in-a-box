@@ -37,8 +37,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-    networks:
-      default:
 
   pdns:
     depends_on:
@@ -46,8 +44,6 @@ services:
         condition: service_healthy
     volumes:
       - ./pdns/pdns.postgres.conf:/etc/powerdns/pdns.conf:ro,Z
-    networks:
-      default:
 
   powerdns-authadmin:
     depends_on:
@@ -55,8 +51,6 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgres://pdns:${PG_PASS}@postgres:5432/powerdns
-    networks:
-      default:
 
 volumes:
   pg-data:
