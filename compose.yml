@@ -27,7 +27,7 @@ services:
       - ./pdns/schema.sqlite3.sql:/schema.sql:ro
 
   pdns:
-    image: docker.io/powerdns/pdns-auth-51:latest
+    image: docker.io/powerdns/pdns-auth-51:5.1.7
     container_name: pdns-auth
     restart: unless-stopped
     depends_on:
@@ -48,7 +48,7 @@ services:
         ipv4_address: 10.89.1.10
 
   dnsdist:
-    image: docker.io/powerdns/dnsdist-19:latest
+    image: docker.io/powerdns/dnsdist-21:2.1.4
     container_name: dnsdist
     restart: unless-stopped
     user: "0:0"
@@ -69,7 +69,7 @@ services:
         ipv4_address: 10.89.1.20
 
   powerdns-authadmin:
-    image: ghcr.io/powerdns-authadmin/powerdns-authadmin:latest
+    image: ghcr.io/powerdns-authadmin/powerdns-authadmin:1.12.1
     container_name: powerdns-authadmin
     restart: unless-stopped
     depends_on:
