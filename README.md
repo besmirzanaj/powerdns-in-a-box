@@ -190,6 +190,27 @@ DNS validation.
 To switch back to SQLite: `podman-compose -f compose.yml -f docker-compose.postgres.yml down -v`,
 then `podman-compose up -d` (without the override).
 
+## Upgrading an existing install
+
+The Quickstart writes your secrets into tracked files (`pdns/pdns.conf`,
+`pdns/pdns.postgres.conf`, `provisioning.yaml`), so a plain `git pull` can
+refuse to overwrite them. Stash them around the pull:
+
+```bash
+cd /root/git/powerdns-in-a-box
+# Back up the data volumes first: AuthAdmin migrates its database on boot.
+podman-compose down            # no -v: that deletes the data volumes
+for v in pdns-data app-data; do
+  podman volume export "powerdns-in-a-box_${v}" -o "/root/${v}-$(date +%F).tar"
+done
+git stash && git pull && git stash pop
+grep -r CHANGE_ME pdns provisioning.yaml   # must print nothing
+podman-compose up -d
+```
+
+For the Postgres override, also export `powerdns-in-a-box_pg-data`, and pass
+both `-f` files to `down` and `up`.
+
 ## Network model
 
 Two categories of host port:
