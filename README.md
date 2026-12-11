@@ -14,9 +14,9 @@ option** is also available — see [Postgres backend](#postgres-backend) below.
 
 | Service                | Image                                              | Role                                       | Host port        |
 | ---------------------- | -------------------------------------------------- | ------------------------------------------ | ---------------- |
-| `dnsdist`              | `powerdns/dnsdist-19:latest`                       | Frontend ACL / load balancer on port 53    | `53/tcp+udp`     |
-| `pdns`                 | `powerdns/pdns-auth-51:latest`                     | Authoritative DNS, gsqlite3 backend        | internal 5300    |
-| `powerdns-authadmin`   | `ghcr.io/powerdns-authadmin/powerdns-authadmin`    | Next.js web UI; talks to PowerDNS HTTP API | `9090/tcp`       |
+| `dnsdist`              | `powerdns/dnsdist-21:2.1.4`                        | Frontend ACL / load balancer on port 53    | `53/tcp+udp`     |
+| `pdns`                 | `powerdns/pdns-auth-51:5.1.7`                      | Authoritative DNS, gsqlite3 backend        | internal 5300    |
+| `powerdns-authadmin`   | `ghcr.io/powerdns-authadmin/powerdns-authadmin:1.12.1` | Next.js web UI; talks to PowerDNS HTTP API | `9090/tcp`       |
 
 DNS queries hit `dnsdist` on port 53, which forwards everything to `pdns` on
 internal port 5300. PowerDNS-AuthAdmin talks to PowerDNS over the compose
